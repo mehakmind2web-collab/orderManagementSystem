@@ -1,0 +1,49 @@
+<?php 
+namespace App\Models;
+use CodeIgniter\Model;
+
+
+// signUpModel
+class SignUpModel extends Model{
+        public function signUpModelFunction($arr){
+
+            $sql=$this->db->table("signUp")
+                ->insert([
+                            'firstName'    => $arr['firstName'],
+                            'lastName'    => $arr['lastName'],
+                            'phone_number'    => $arr['phone_number'],
+                            'user_type'    => $arr['user_type'],
+                            'email'    => $arr['email'],
+                            'user_password'    => $arr['user_password'],
+                       
+
+
+                ]);
+                
+                
+
+        }
+        public function getDetails():array{
+        $sql=$this->db->table('signUp')
+        ->select('*')
+        ->where('is_deleted',0)
+        ->get()
+        ->getResultArray();
+
+        return $sql;
+
+
+        }
+
+        public function stateName(){
+                $sql=$this->db->table('state')
+                ->select('*')
+                ->get()
+                ->getResultArray();
+                
+
+                return $sql;
+
+        }
+
+}

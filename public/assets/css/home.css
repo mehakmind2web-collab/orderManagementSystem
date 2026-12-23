@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0b0f14;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation bar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background-color: #151b23;
+    border-bottom: 1px solid #29323d;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #35E6A8;
+}
+
+.logo-icon {
+    background-color: #35E6A8;
+    color: #0b0f14;
+    padding: 5px 15px;
+    border-radius: 12px;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.nav-buttons a {
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.login-btn {
+    border: 1px solid #35E6A8;
+    color: #35E6A8;
+}
+
+.login-btn:hover {
+    background-color: #35E6A8;
+    color: black;
+}
+
+.signup-btn {
+    background-color: #35E6A8;
+    color: #0b0f14;
+}
+
+.signup-btn:hover {
+    background-color: #20c98e;
+    transform: translateY(-2px);
+}
+
+/* Homepage content */
+
+.hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 70px 20px;
+
+    background: radial-gradient(
+        circle at center,
+        rgba(53, 230, 168, 0.10),
+        transparent 60%
+    );
+}
+
+.tag {
+    color: #35E6A8;
+    background-color: rgba(53, 230, 168, 0.08);
+    border: 1px solid rgba(53, 230, 168, 0.3);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 70px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #35E6A8;
+}
+
+.hero p {
+    max-width: 700px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #a0a9b8;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #a0a9b8;
+    border-top: 1px solid #29323d;
+    font-size: 13px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav-buttons {
+        gap: 8px;
+    }
+
+    .nav-buttons a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+}
