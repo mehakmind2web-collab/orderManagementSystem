@@ -7,14 +7,23 @@ use CodeIgniter\Model;
 class SignUpModel extends Model{
         public function signUpModelFunction($arr){
 
-            $sql=$this->db->table("signUp")
+            $sql=$this->db->table("account_details")
                 ->insert([
                             'firstName'    => $arr['firstName'],
                             'lastName'    => $arr['lastName'],
                             'phone_number'    => $arr['phone_number'],
                             'user_type'    => $arr['user_type'],
+                            'dob'    => $arr['dob'],
+                            'houseNumber'    => $arr['houseNumber'],
+                            'landmark'    => $arr['landmark'],
+                            'city'    => $arr['city'],
+                            'state'    => $arr['state'],
+                            'pincode'    => $arr['pincode'],
                             'email'    => $arr['email'],
                             'user_password'    => $arr['user_password'],
+                            'user_type'    => $arr['user_type'],
+
+
                        
 
 
@@ -24,7 +33,7 @@ class SignUpModel extends Model{
 
         }
         public function getDetails():array{
-        $sql=$this->db->table('signUp')
+        $sql=$this->db->table('account_details')
         ->select('*')
         ->where('is_deleted',0)
         ->get()

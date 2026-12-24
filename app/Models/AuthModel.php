@@ -4,7 +4,7 @@ use CodeIgniter\Model;
 class AuthModel extends Model{
         public function AuthModelFunction($email,$user_password):array{
 
-                $data=$this->db->table('signUp')
+                $data=$this->db->table('account_details')
                 ->where('email',$email)
                 ->where('is_deleted',0)
                 ->get()

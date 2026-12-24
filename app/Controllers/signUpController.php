@@ -43,22 +43,7 @@ class signUpController extends BaseController{
             ];
 
 
-        //     $arr=[
-        //     'firstName'=>$firstName,
-        //     'lastName'=>$lastName,
-        //     'phone_number'=>$phone_number,
-        //     'dob'=>$dob,
-        //     'houseNumber'=>$houseNumber,
-        //     'landmark'=>$landmark,
-        //     'city'=>$city,
-        //     'state'=>$state,
-        //     'pincode'=>$pincode,
-        //     'email'=>$email,
-        //     'user_password'=>$user_password,
-        //     'user_type'=>$user_type,
-
-
-        // ];
+    
 
          
             $arr=[
@@ -88,20 +73,14 @@ class signUpController extends BaseController{
             return redirect()->to('signUp')
             ->with('errors', $this->validator->getErrors())
             ->with('arr', $arr);
-                    // return view('signUp', [
-                    //         'errors' => $this->validator->getErrors(),
-                    //         'data'=>$data,
-                    //         'arr'=>$arr
-                    //                     ]);
-                    // echo"invalid ";
-                    // exit; 
+                   
                 }
 
 
             $user_password = password_hash($user_password, PASSWORD_DEFAULT);
             $user_password = hash('sha256', $user_password);
 
-              $userData=[
+            $userData=[
             'firstName'=>$firstName,
             'lastName'=>$lastName,
             'phone_number'=>$phone_number,
@@ -114,21 +93,13 @@ class signUpController extends BaseController{
             'email'=>$email,
             'user_password'=>$user_password,
             'user_type'=>$user_type,
-
-
             ];
            
-            // print_r($userData);
-            // exit;
-
-          
-        // $obj=new SignUpModel();
+            
         $obj->signUpModelFunction($userData);
-       $data= $obj->getDetails();
+        $data= $obj->getDetails();
 
-    //    return view('allDetails',['data'=>$data]);
-
-        // return redirect()->to('logIn');
+    
                 return redirect()->to('logIn');
 
 
@@ -138,15 +109,12 @@ class signUpController extends BaseController{
 
         $obj=new SignUpModel();
         $data=$obj->stateName();
-        // print_r($data);
-        // exit;
         
-        // return view('signUp',['data'=>$data]);
         return view('signUp', [
-    'data' => $data,
-    'errors' => session()->getFlashdata('errors') ?? [],
-    'arr' => session()->getFlashdata('arr') ?? []
-]);
+            'data' => $data,
+            'errors' => session()->getFlashdata('errors') ?? [],
+            'arr' => session()->getFlashdata('arr') ?? []
+        ]);
 
 
         }
