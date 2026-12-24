@@ -2,11 +2,10 @@
 namespace App\Controllers;
 use App\Controllers\BaseController;
 // use App\Models\signUpModel;
-use App\Models\SignUpModel;
+use App\Models\accountDetailModel;
 
 class signUpController extends BaseController{
     public function signUpControllerFunction(){
-
 
              $firstName=htmlspecialchars($this->request->getPost('firstName'));
              $lastName=htmlspecialchars($this->request->getPost('lastName'));
@@ -36,7 +35,7 @@ class signUpController extends BaseController{
                     'city' =>'required',
                     'state' =>'required',
                     'pincode' =>'required|regex_match[/^[1-9][0-9]{5}$/]',
-                    'email' => 'required|max_length[254]|valid_email|is_unique[signUp.email]',
+                    'email' => 'required|max_length[254]|valid_email|is_unique[account_details.email]',
                     'user_password' =>'required|max_length[25]',
                     'user_type'=>'required',
                     'confirm_password' => 'required|matches[user_password]',
@@ -65,7 +64,7 @@ class signUpController extends BaseController{
 
             ];
 
-         $obj=new SignUpModel();
+         $obj=new accountDetailModel();
         $data=$obj->stateName();
 
             if (!$this->validate($rules)) {
@@ -107,7 +106,7 @@ class signUpController extends BaseController{
     public function register(){
 
 
-        $obj=new SignUpModel();
+        $obj=new accountDetailModel();
         $data=$obj->stateName();
         
         return view('signUp', [

@@ -4,7 +4,7 @@ use CodeIgniter\Model;
 
 
 // signUpModel
-class SignUpModel extends Model{
+class accountDetailModel extends Model{
         public function signUpModelFunction($arr){
 
             $sql=$this->db->table("account_details")
@@ -52,6 +52,31 @@ class SignUpModel extends Model{
                 
 
                 return $sql;
+
+        }
+        public function AuthModelFunction($email,$user_password):array{
+
+                $data=$this->db->table('account_details')
+                ->where('email',$email)
+                ->where('is_deleted',0)
+                ->get()
+                ->getRowArray();
+
+            if(!empty($data)){
+             
+                if($data['user_password']===$user_password){
+                    return $data;
+
+                }
+                else {
+                    return [];
+                }
+              
+
+            }
+            // return $data;
+                return [];
+
 
         }
 
