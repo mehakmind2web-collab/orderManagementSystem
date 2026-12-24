@@ -1,7 +1,7 @@
 <?php 
 namespace App\Controllers;
-// use Model\AuthModel;
-use App\Models\AuthModel;
+
+use App\Models\accountDetailModel;
 
 class logInController extends BaseController{
     public function LogInControllerFunction(){
@@ -31,7 +31,7 @@ class logInController extends BaseController{
 
             $user_password = hash('sha256', $user_password);
 
-            $obj= new AuthModel();
+            $obj= new accountDetailModel();
             $data=$obj->AuthModelFunction($email,$user_password);
            if( empty($data)){
                 // return view('invalidCredentials');
@@ -41,23 +41,17 @@ class logInController extends BaseController{
 
       
 
-        // session_start();
-        // $_SESSION["user_type"]=$data["user_type"];
-        // $_SESSION["id"]=$data["id"];
-        // $_SESSION["email"]=$data["email"];
-        // $_SESSION['is_logged_in'] = true;
+   
         $session = session();
 
         $session->set([
             'user_type' => $data['user_type'],
             'id' => $data['id'],
             'email' => $data['email'],
-            // 'is_logged_in' => true
         ]);
 
 
-        // print_r($_SESSION);
-        // exit;
+      
 
 
 
@@ -65,8 +59,7 @@ class logInController extends BaseController{
         return view('dashboard');
 
 
-        // echo "login succesfull";
-        // exit;
+        
             
     }
 }
