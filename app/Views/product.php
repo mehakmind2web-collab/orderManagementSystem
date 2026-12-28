@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,13 +107,46 @@
                     </tr>
                 </thead>
 
-                <tbody id="productTableBody">
+            <tbody id="productTableBody">
 
-                    <tr>
-                        <td colspan="7">No products found</td>
-                    </tr>
+    <?php if (!empty($allProducts)): ?>
 
-                </tbody>
+        <?php foreach ($allProducts as $product): ?>
+
+            <tr>
+                <td>
+                    <img src="<?= base_url('uploads/products/' . $product['image']) ?>"
+                         alt="Product Image"
+                         width="60">
+                </td>
+
+                <td><?= esc($product['productName']) ?></td>
+
+                <td><?= esc($product['sku']) ?></td>
+
+                <td><?= esc($product['stock']) ?></td>
+
+                <td><?= esc($product['price']) ?></td>
+
+                <td>
+                    <?= $product['status'] == 1 ? 'Active' : 'Inactive' ?>
+                </td>
+
+                <!-- <td>
+                </td> -->
+            </tr>
+
+        <?php endforeach; ?>
+
+    <?php else: ?>
+
+        <tr>
+            <td colspan="7">No products found</td>
+        </tr>
+
+    <?php endif; ?>
+
+</tbody>
 
             </table>
 

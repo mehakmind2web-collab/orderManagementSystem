@@ -1,9 +1,17 @@
 <?php 
 namespace App\Controllers;
 use App\Models\productCategoryModel;
+use App\Models\productModel;
+
 class productController extends BaseController{
         public function productdashboard(){
-            return view('product');
+
+        $product= new productModel();
+            $id=session()->get('id');
+
+
+        $allProducts=$product->allProducts($id);
+            return view('product',['allProducts'=>$allProducts]);
         }
 
         public function addProductForm(){
@@ -20,21 +28,23 @@ class productController extends BaseController{
         }
         public function insertProductDetails(){
 
-            $productName=htmlspecialchars($this->request->getpost($productName));
-            $sku=htmlspecialchars($this->request->getPost($sku));
-            $category_id=htmlspecialchars($this->request->getPost($category_id));
-            $price=htmlspecialchars($this->request->getPost($price));
-            $stock=htmlspecialchars($this->request->getPost($stock));
-            $image=htmlspecialchars($this->request->getPost($image));
-            $status=htmlspecialchars($this->request->getPost($status));
+            $productName=htmlspecialchars($this->request->getpost('productName'));
+            $sku=htmlspecialchars($this->request->getPost('sku'));
+            $category_id=htmlspecialchars($this->request->getPost('category_id'));
+            $price=htmlspecialchars($this->request->getPost('price'));
+            $stock=htmlspecialchars($this->request->getPost('stock'));
+            $image=$this->request->getFile('image');
+            $status=htmlspecialchars($this->request->getPost('status'));
 
         $rules = [
-            'productName' => 'required|max_length[255]',
-            'sku' => 'required',
+            'productName' => 'required|min_length[2]|max_length[255]',
+            'sku' => 'required|max_length[100]',
             'category_id' => 'required',
             'price' => 'required|decimal|greater_than[0]',
-            'stock' => 'required',
-            'image' => 'required',
+            'stock' => 'required|integer|greater_than_equal_to[0]',
+            // 'image' => 'required',
+            'image' => 'uploaded[image]|is_image[image]|max_size[image,2048]',
+            
             'status' => 'required',
 
         ];   
@@ -46,7 +56,7 @@ class productController extends BaseController{
             'category_id'=>$category_id,
             'price'=>$price,
             'stock'=>$stock,
-            'image'=>$image,
+            // 'image'=>$image,
             'status'=>$status,
         
         ];
@@ -62,11 +72,29 @@ class productController extends BaseController{
             ->with('ProductCategoryData',$ProductCategoryData);
                    
             }
-            
-            // $obj->insertProduct($productDetails);
+//what if two clients upload images with the same name, unique filenames prevent conflicts.    
+        $imageName = $image->getRandomName();
 
-        // $insertProduct= new productModel();
-        // $insertProduct->insertProduct();
+        $id=session()->get('id');
+
+
+        $product= new productModel();
+        $productExists = $product->productExists($productDetails, $id);
+        if($productExists){
+            // true ->product exists
+            return redirect()->to('products/addProduct')
+                ->with('errors', [
+                'productName' => 'This product name already exists.'
+                ])
+                ->with('productDetails', $productDetails);
+
+        }
+        $image->move(ROOTPATH . 'public/uploads/products', $imageName);
+        $productDetails['image'] = $imageName;
+            
+      
+
+        $product->insertProductDetails($productDetails,$id);
 
 
             return redirect()->to('products');
@@ -80,3 +108,6 @@ class productController extends BaseController{
 
         }
 }
+
+
+

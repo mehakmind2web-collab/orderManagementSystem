@@ -5,10 +5,13 @@ use CodeIgniter\Model;
 
 // signUpModel
 class accountDetailModel extends Model{
+
+    protected $table = 'account_details';
+    protected $allowedFields=['firstName','lastName','email','phone_number','dob','houseNumber','landmark','city','state','pincode','user_type','user_password','deleted_at','created_at','updated_at','is_deleted'];
+
         public function signUpModelFunction($arr){
 
-            $sql=$this->db->table("account_details")
-                ->insert([
+            $sql=$this->insert([
                             'firstName'    => $arr['firstName'],
                             'lastName'    => $arr['lastName'],
                             'phone_number'    => $arr['phone_number'],
@@ -33,7 +36,7 @@ class accountDetailModel extends Model{
 
         }
         public function getDetails():array{
-        $sql=$this->db->table('account_details')
+        $sql=$this
         ->select('*')
         ->where('is_deleted',0)
         ->get()
@@ -45,7 +48,7 @@ class accountDetailModel extends Model{
         }
 
         public function stateName(){
-                $sql=$this->db->table('state')
+                $sql=$this
                 ->select('*')
                 ->get()
                 ->getResultArray();
@@ -56,7 +59,7 @@ class accountDetailModel extends Model{
         }
         public function AuthModelFunction($email,$user_password):array{
 
-                $data=$this->db->table('account_details')
+                $data=$this
                 ->where('email',$email)
                 ->where('is_deleted',0)
                 ->get()
