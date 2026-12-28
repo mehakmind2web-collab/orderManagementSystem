@@ -12,14 +12,34 @@ $routes->post('signUp','signUpController::signUpControllerFunction');
 $routes->get('logIn','logInController::LogInControllerFunction');
 $routes->post('logInSave','logInController::LogInControllerFunctionSave');
 
+$routes->get('dashboard','dashboardController::dashboardShow');
 
 
-$routes->get('addStores','addStoreController::addStoreControllerFunction');
-$routes->post('addStores','addStoreController::saveStore');
 
-$routes->get('addProduct','addProductController::addProductControllerFunction');
 
-$routes->post('addProduct','addProductController::saveProduct');
+
+$routes->get('products','productController::productdashboard');
+
+$routes->get('products/addProduct','productController::addProductForm');
+
+$routes->post('products/addProduct','productController::insertProductDetails');
+
+
+
+
+
+
+
+
+
+
+
+// $routes->get('addStores','addStoreController::addStoreControllerFunction');
+// $routes->post('addStores','addStoreController::saveStore');
+
+// $routes->get('addProduct','addProductController::addProductControllerFunction');
+
+// $routes->post('addProduct','addProductController::saveProduct');
 
 
 
