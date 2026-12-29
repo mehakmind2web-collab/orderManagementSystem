@@ -19,26 +19,25 @@ class logInController extends BaseController{
 
 
             if (!$this->validate($rules)) {
-                    return view('errorShow', [
-                            'errors' => $this->validator->getErrors()
-                                        ]);
-                    // echo"invalid ";
-                    // exit; 
+                    return redirect()->back()
+                    ->withInput()
+                    ->with('errors', $this->validator->getErrors()); 
                 }
-            
+         
 
 
 
             $user_password = hash('sha256', $user_password);
 
             $obj= new accountDetailModel();
-            $data=$obj->AuthModelFunction($email,$user_password);
-           if( empty($data)){
-                // return view('invalidCredentials');
-                echo"invalid credentials";
-                exit;
-           }
+            $data=$obj->validateEmail($email);
 
+
+    
+        if (empty($data) || $data['user_password'] !== $user_password) {
+                return redirect()->back()
+                ->with('error', 'Invalid credentials');
+            }
       
 
    

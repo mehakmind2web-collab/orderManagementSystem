@@ -403,7 +403,7 @@ select:focus {
               <select id="state" name="state" >
                 <option value="">Select State</option>
 
-                         <?php foreach ($data as $d): ?>
+                         <?php foreach ($stateName as $d): ?>
                          <option value="<?= esc($d['state_name']) ?>"
                         <?= ($arr['state'] ?? '') === $d['state_name'] ? 'selected' : '' ?>>
 

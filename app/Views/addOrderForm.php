@@ -36,7 +36,7 @@
                 <label>Select Product</label>
 
 
-                <select name="product_id[]" id="product" required>
+                <select name="product_id[]" class="product" required>
 
                 <option value="">Select Product</option>
 
@@ -56,7 +56,7 @@
 
 
                 <label>Quantity</label>
-                <input id="quantity"
+                <input class="quantity"
                 type="number"
                        name="quantity[]"
                        min="1"
@@ -65,7 +65,6 @@
 
                 <label>Unit Price</label>
                 <input type="text" class="price" readonly>
-                <!-- <span id='unitPrice'> </span> -->
 
                 <label>Subtotal</label>
                 <input type="text" class="subtotal" readonly>
