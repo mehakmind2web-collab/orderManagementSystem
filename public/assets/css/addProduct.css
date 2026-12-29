@@ -87,3 +87,9 @@ button:hover {
 .form-buttons a:hover {
     background-color: #bbb;
 }
+.error {
+    color: red;
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+}

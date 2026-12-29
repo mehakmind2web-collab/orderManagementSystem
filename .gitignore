@@ -130,3 +130,5 @@ auth.json
 # Temporary files
 *.tmp
 *.bak
+
+public/uploads/
