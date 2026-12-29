@@ -72,7 +72,8 @@ class productController extends BaseController{
             ->with('ProductCategoryData',$ProductCategoryData);
                    
             }
-//what if two clients upload images with the same name, unique filenames prevent conflicts.    
+//what if two clients upload images with the same name, unique filenames prevent conflicts. 
+// to prevent overight    
         $imageName = $image->getRandomName();
 
         $id=session()->get('id');
@@ -89,6 +90,7 @@ class productController extends BaseController{
                 ->with('productDetails', $productDetails);
 
         }
+        // storing the file in the local directory 
         $image->move(ROOTPATH . 'public/uploads/products', $imageName);
         $productDetails['image'] = $imageName;
             

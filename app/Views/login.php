@@ -1,4 +1,4 @@
-
+<?php $errors = session()->getFlashdata('errors') ?? []; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -144,6 +144,9 @@
     <div class="login-container">
 
         <h2>LOGIN FORM</h2>
+        <?php if ($message = session()->getFlashdata('error')): ?>
+            <div class="alert-error"><?= esc($message) ?></div>
+        <?php endif; ?>
 
         <form id="signUp"  action="logInSave" method="post">
 
@@ -153,6 +156,7 @@
                    name="email"
                    id="email"
                    placeholder="Enter your email">
+                
                     <span class="error" id="emailError">
                     <?= esc($errors['email'] ?? '') ?>
 
@@ -169,6 +173,7 @@
                         <?= esc($errors['user_password'] ?? '') ?>
 
                 </span>
+       
 
             <button>SUBMIT</button>
 

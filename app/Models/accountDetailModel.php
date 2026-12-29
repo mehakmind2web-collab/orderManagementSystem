@@ -37,7 +37,7 @@ class accountDetailModel extends Model{
         }
         public function getDetails():array{
         $sql=$this
-        ->select('*')
+        ->select('id,firstName,lastName,email,phone_number,dob,houseNumber,landmark,city,state,pincode,user_type,user_password,deleted_at,created_at,updated_at,is_deleted')
         ->where('is_deleted',0)
         ->get()
         ->getResultArray();
@@ -47,38 +47,18 @@ class accountDetailModel extends Model{
 
         }
 
-        public function stateName(){
-                $sql=$this
-                ->select('*')
-                ->get()
-                ->getResultArray();
-                
 
-                return $sql;
-
-        }
-        public function AuthModelFunction($email,$user_password):array{
+          public function validateEmail($email){
 
                 $data=$this
-                ->where('email',$email)
+                ->select('id,firstName,lastName,email,phone_number,dob,houseNumber,landmark,city,state,pincode,user_type,user_password,deleted_at,created_at,updated_at,is_deleted')
+                ->where('email', $email)
                 ->where('is_deleted',0)
                 ->get()
                 ->getRowArray();
+                return $data;
 
-            if(!empty($data)){
-             
-                if($data['user_password']===$user_password){
-                    return $data;
-
-                }
-                else {
-                    return [];
-                }
-              
-
-            }
-            // return $data;
-                return [];
+  
 
 
         }

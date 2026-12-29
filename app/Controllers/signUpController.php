@@ -1,7 +1,7 @@
 <?php 
 namespace App\Controllers;
 use App\Controllers\BaseController;
-// use App\Models\signUpModel;
+use App\Models\stateModel;
 use App\Models\accountDetailModel;
 
 class signUpController extends BaseController{
@@ -65,7 +65,7 @@ class signUpController extends BaseController{
             ];
 
          $obj=new accountDetailModel();
-        $data=$obj->stateName();
+        // $data=$obj->stateName();
 
             if (!$this->validate($rules)) {
 
@@ -106,11 +106,14 @@ class signUpController extends BaseController{
     public function register(){
 
 
-        $obj=new accountDetailModel();
-        $data=$obj->stateName();
+        // $obj=new accountDetailModel();
+        // $data=$obj->stateName();
+        $obj=new stateModel();
+        $stateName=$obj->stateName();
+
         
         return view('signUp', [
-            'data' => $data,
+            'stateName' => $stateName,
             'errors' => session()->getFlashdata('errors') ?? [],
             'arr' => session()->getFlashdata('arr') ?? []
         ]);

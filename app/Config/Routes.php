@@ -28,6 +28,9 @@ $routes->post('products/addProduct','productController::insertProductDetails');
 
 $routes->get('orders','orderController::orderdashboard');
 $routes->get('orders/addOrder','orderController::addOrderForm');
+$routes->post('orders/placeOrder','orderController::insertOrderDetails');
+
+
 
 
 

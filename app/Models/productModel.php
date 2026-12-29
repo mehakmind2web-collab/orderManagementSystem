@@ -54,6 +54,7 @@ class productModel extends Model{
                 return false;
 
         }
+        // here passing account_is
         public function productsNameAndPrice($id){
 
                 $productsNameAndPrice=$this
@@ -65,5 +66,22 @@ class productModel extends Model{
                         ->getResultArray();
                         
                         return $productsNameAndPrice;
+        }
+        // here passing product id 
+        public function getProductPrice($p_id,$id){
+                $getProductPrice=$this
+                        // ->select('id,productName')
+                        ->select('price')
+                        ->where('account_id',$id)
+                        ->where('id',$p_id)
+
+
+                        ->where('is_deleted',0)
+                        ->get()
+                        ->getRowArray();
+                        
+                        return $getProductPrice;
+
+
         }
 }
