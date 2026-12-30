@@ -9,8 +9,11 @@
 </head>
 
 <body>
+<div class="dashboard-container">
 
-<div class="container">
+    <!-- Sidebar -->
+      <?= $this->include('sidebar') ?>
+<div class="main-content">
 
     <div class="header">
         <h2>Orders Dashboard</h2>
@@ -35,6 +38,8 @@
     </table>
 
 </div>
+</div>
+
 
 </body>
 </html>

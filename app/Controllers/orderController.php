@@ -1,7 +1,7 @@
 <?php
 namespace App\Controllers;
-use App\Models\productModel;
-use App\Models\orderModel;
+use App\Models\product;
+use App\Models\order;
 
 
 
@@ -14,77 +14,111 @@ class orderController extends BaseController{
     public function addOrderForm(){
 
 
-        $id=session()->get('id');
-        $products=new productModel();
-        $productsNameAndPrice= $products->productsNameAndPrice($id);
+        $userId=session()->get('id');
+        $productModel=new product();
+        $productsNameAndPrice= $productModel->productsNameAndPrice($userId);
         return view('addOrderForm',['productsNameAndPrice'=>$productsNameAndPrice]);
 
     }
-    public function insertOrderDetails(){
+    public function insertPlacedOrderData(){
          
-        $customer_name=htmlspecialchars($this->request->getPost('customer_name'));
-        $address=htmlspecialchars($this->request->getPost('address'));
-        $product_id=$this->request->getPost('product_id');
-        $quantity=$this->request->getPost('quantity');
+        $customerName=htmlspecialchars($this->request->getPost('customerName'));
+        $addressOfCustomer=htmlspecialchars($this->request->getPost('addressOfCustomer'));
+        $productId=$this->request->getPost('productId');
+        $quantityOfProduct=$this->request->getPost('quantityOfProduct');
 
-        // print_r($product_id);
-        // print_r($quantity);
-        // exit;
+ 
 
 
        $rules=[
-            'customer_name'=>'required|max_length[255]',
-            'address'=>'required|max_length[255]',
+            'customerName'=>'required|max_length[255]|min_length[2]',
+            'addressOfCustomer'=>'required|max_length[255]|min_length[2]',
             // * to validate each input individually
-            'product_id.*'=>'required|integer',
-            'quantity.*'=>'required|integer|greater_than[0]'
+            'productId.*'=>'required|integer',
+            'quantityOfProduct.*'=>'required|integer|greater_than[0]'
         ];
-            if (!$this->validate($rules)) {
-                    return redirect()->back()
-                    ->withInput()
-                    ->with('errors', $this->validator->getErrors()); 
-                }
 
 
-        $orderDetails=[
-            'customer_name'=> $customer_name,
-            'address'=> $address,
-            'product_id'=> $product_id,
-            'quantity'=> $quantity,
+
+        
+
+
+        $placedOrderData=[
+            'customerName'=> $customerName,
+            'addressOfCustomer'=> $addressOfCustomer,
+            'productId'=> $productId,
+            'quantityOfProduct'=> $quantityOfProduct,
 
         ];  
-        
-        $id=session()->get('id');
-        $productPrice= new productModel();
+         if (!$this->validate($rules)) {
+                    return redirect()->back()
+                    ->withInput()
+                    ->with('errors', $this->validator->getErrors())
+                    ->with('placedOrderData',$placedOrderData);
 
-        foreach($product_id as $p_id){
+                }
+                //  print_r($errors);
+        
+        $userId=session()->get('id');
+        $productModel= new product();
+        //   print_r($placedOrderData);
+        // exit;
+
+        foreach($productId as $pId){
             // $p_id
             
-            $priceData = $productPrice->getProductPrice($p_id, $id);
-               if ($priceData === null) {
+            $priceOfProduct = $productModel->getProductPrice($pId, $userId);
+               if ($priceOfProduct === null) {
                 return redirect()->back()
                             ->withInput()
-                            ->with('errors', ['product_id' => 'Invalid product.']);                }
-            $price[] = $priceData['price'];
+                            ->with('errors', ['productId' => 'Invalid product.']);                }
+            $price[] = $priceOfProduct['price'];
 
         }
      
-        print_r($price);
-        exit;
+       
+
+        $totalOrderAmount = 0;
+        for($i=0;$i<count($price);$i++){
+            $totalOrderAmount+=$quantityOfProduct[$i]*$price[$i];
+        }
+       
+
+        $placedOrderData['totalOrderAmount']=$totalOrderAmount;
+        $placedOrderData['userId']=$userId;
+
+    
 
 
 
 
+        $orderModel= new order();
+
+        $orderId = $orderModel->saveOrderData($placedOrderData);
+        
+        echo $orderId;
+
+        if ($orderId === false) {
+                return redirect()->back()
+                ->withInput()
+                ->with('error', 'Unable to place order.');
+            }
+
+        $generateOrderNumber=10000+$orderId;
+        $placedOrderData['generateOrderNumber']=$generateOrderNumber;
+        $placedOrderData['orderId']=$orderId;
 
 
-        // $getPriceOfProduct = $productPrice->productsNameAndPrice($id);
+        $orderNumberUpdation=$orderModel->updateOrderNumber($placedOrderData);
+
+        if (!$orderNumberUpdation) {
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Unable to update order number.');
+            }
 
 
 
-
-
-        $obj= new orderModel();
-        $obj->insertOrderDetails($orderDetails);
 
 
 
@@ -102,3 +136,4 @@ class orderController extends BaseController{
 
     }
 }
+

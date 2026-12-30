@@ -2,7 +2,7 @@
 namespace App\Models;
 use CodeIgniter\Model;
 
-class productModel extends Model{
+class product extends Model{
             protected $table = 'products';
             protected $allowedFields=['productName','sku', 'category_id','image','price', 'account_id','stock' ,'status','deleted_at','is_deleted','updated_at','created_at'];
 
@@ -10,40 +10,40 @@ class productModel extends Model{
 
     
         // $tableName='product';
-        public function insertProductDetails($productDetails,$id){
+        public function insertProductDetails($productDetails,$userId){
 
 
         // print($id);exit;
-                $insert=$this->insert([
+                $insertProductDetails=$this->insert([
                         'productName'=>$productDetails['productName'],
                         'sku'=>$productDetails['sku'],
                         'category_id'=>$productDetails['category_id'],
                         'image'=>$productDetails['image'],
                         'price'=>$productDetails['price'],
-                         'account_id'=>$id,
+                         'account_id'=>$userId,
                         'stock'=>$productDetails['stock'] ,
                         'status'=>$productDetails['status'],
                      
 
                 ]);
         }
-        public function allProducts($id){
+        public function allProducts($userId){
                 $allProducts=$this
                 ->select('products.id,productName,sku,image,price,stock,status,categoryName')
                 ->join('product_category','product_category.id=products.category_id')
                 ->where('products.is_deleted',0)
                 ->where('product_category.is_deleted',0)
-                ->where('account_id',$id)
+                ->where('account_id',$userId)
                 ->get()
                 ->getResultArray();
 
                 return $allProducts;
 
         }
-        public function productExists($productDetails,$id):bool{
+        public function productExists($productDetails,$userId):bool{
 
                 $productExists = $this
-                ->where('account_id',$id)
+                ->where('account_id',$userId)
                 ->where('is_deleted',0)
                 ->where('productName',$productDetails['productName'])
                 ->countAllResults();
@@ -55,12 +55,12 @@ class productModel extends Model{
 
         }
         // here passing account_is
-        public function productsNameAndPrice($id){
+        public function productsNameAndPrice($userId){
 
                 $productsNameAndPrice=$this
                         // ->select('id,productName')
                         ->select('id,productName,price')
-                        ->where('account_id',$id)
+                        ->where('account_id',$userId)
                         ->where('is_deleted',0)
                         ->get()
                         ->getResultArray();

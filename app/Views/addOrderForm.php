@@ -1,3 +1,7 @@
+<?php
+$errors = session()->getFlashdata('errors') ?? [];
+$placedOrderData = session()->getFlashdata('placedOrderData') ?? [];
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,14 +19,19 @@
 
     <form action="<?= base_url('orders/placeOrder') ?>" method="post">
 
-
         <h3>Customer Details</h3>
 
         <label>Customer Name</label>
-        <input type="text" name="customer_name" required>
+        <input type="text" name="customerName" value="<?= esc($placedOrderData['customerName'] ?? '') ?>" >
+        <?php if (isset($errors['customerName'])): ?>
+                <span class="error"><?= esc($errors['customerName']) ?></span>
+            <?php endif; ?>
 
         <label>Delivery Address</label>
-        <textarea name="address" required></textarea>
+        <input name="addressOfCustomer" value="<?= esc($placedOrderData['addressOfCustomer'] ?? '') ?>" >
+        <?php if (isset($errors['addressOfCustomer'])): ?>
+        <span class="error"><?= esc($errors['addressOfCustomer']) ?></span>
+        <?php endif; ?>
 
         <h3>Product Details</h3>
 
@@ -36,7 +45,7 @@
                 <label>Select Product</label>
 
 
-                <select name="product_id[]" class="product" required>
+                <select name="productId[]" class="product" >
 
                 <option value="">Select Product</option>
 
@@ -44,13 +53,23 @@
 
     
 
-                <option value="<?= esc($p['id']) ?>" data-price="<?= esc($p['price']) ?>">
-                         <?= esc($p['productName']) ?>
+               
+
+                <option value="<?= esc($p['id']) ?>"
+                        data-price="<?= esc($p['price']) ?>"
+                        <?= ($placedOrderData['productId'][0] ?? '') == $p['id'] ? 'selected' : '' ?>>
+
+                        <?= esc($p['productName']) ?>
+
                 </option>
 
                 <?php endforeach; ?>
 
             </select>
+            <?php if (isset($errors['productId.0'])): ?>
+            <span class="error"><?= esc($errors['productId.0']) ?></span>
+            <?php endif; ?>
+            
 
 
 
@@ -58,10 +77,12 @@
                 <label>Quantity</label>
                 <input class="quantity"
                 type="number"
-                       name="quantity[]"
-                       min="1"
-                       value="1"
-                       required>
+                       name="quantityOfProduct[]"
+                       value="<?= esc($placedOrderData['quantityOfProduct'][0] ?? 1) ?>"
+                       >
+                        <?php if (isset($errors['quantityOfProduct.0'])): ?>
+                            <span class="error"><?= esc($errors['quantityOfProduct.0']) ?></span>
+                        <?php endif; ?>
 
                 <label>Unit Price</label>
                 <input type="text" class="price" readonly>

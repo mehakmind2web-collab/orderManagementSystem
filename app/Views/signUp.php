@@ -1,7 +1,4 @@
 
-
-
-
  <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,234 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up</title>
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    <link rel="stylesheet" href="<?= base_url('assets/css/signUp.css') ?>">
 
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #0b0f14;
-            color: #f5f7fa;
-            margin: 0;
-            min-height: 100vh;
-        }
-
-        .signup-container {
-            width: 90%;
-            max-width: 950px;
-            margin: 40px auto;
-            padding: 0 15px;
-        }
-
-        h1 {
-            color: #35E6A8;
-            text-align: center;
-            font-size: 28px;
-            font-weight: 600;
-            margin-bottom: 25px;
-        }
-
-        form {
-            background-color: #151b23;
-            padding: 30px;
-            width: 100%;
-            border-radius: 12px;
-            border: 1px solid #2a323d;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            align-items: start;
-        }
-
-        .form-row > div {
-            min-width: 0;
-        }
-
-        label {
-            display: block;
-            color: #e5e7eb;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 5px;
-        }
-
-        input:not([type="radio"]) {
-            width: 100%;
-            height: 42px;
-            padding: 10px 12px;
-            margin-top: 5px;
-            background-color: #0b0f14;
-            color: white;
-            border: 1px solid #2a323d;
-            border-radius: 8px;
-            font-size: 14px;
-        }
-        select {
-    width: 100%;
-    height: 42px;
-    padding: 10px 12px;
-    margin-top: 5px;
-    background-color: #0b0f14;
-    color: white;
-    border: 1px solid #2a323d;
-    border-radius: 8px;
-    font-size: 14px;
-    font-family: 'Poppins', sans-serif;
-    cursor: pointer;
-}
-
-select:focus {
-    outline: none;
-    border-color: #35E6A8;
-}
-
-        input::placeholder {
-            color: #9ca3af;
-            font-size: 14px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #35E6A8;
-            box-shadow: 0 0 5px rgba(53, 230, 168, 0.3);
-        }
-
-        input[type="date"] {
-            color-scheme: dark;
-        }
-
-        input:-webkit-autofill {
-            -webkit-box-shadow: 0 0 0 1000px #0b0f14 inset;
-            -webkit-text-fill-color: white;
-        }
-
-        input[type="radio"] {
-            width: auto;
-            margin: 0 8px 0 0;
-            accent-color: #35E6A8;
-        }
-
-        .role-options {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            height: 42px;
-            margin-top: 5px;
-            padding: 8px 12px;
-            background-color: #0b0f14;
-            border: 1px solid #2a323d;
-            border-radius: 8px;
-        }
-
-        .role-options label {
-            display: flex;
-            align-items: center;
-            margin: 0;
-            cursor: pointer;
-        }
-
-        .error {
-            display: block;
-            color: #ff6b6b;
-            font-size: 13px;
-            margin-top: 5px;
-        }
-  
-
-.error:empty {
-    display: none;
-}
-
-      
-
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: #35E6A8;
-            color: #0b0f14;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        button:hover {
-            background-color: #2bc991;
-            transform: translateY(-2px);
-        }
-
-        .submit-row {
-            margin-top: 10px;
-        }
-
-        .success {
-            color: #35E6A8;
-            background-color: #123329;
-            padding: 10px;
-            border-radius: 6px;
-            text-align: center;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .alert-error {
-            color: #ff6b6b;
-            background-color: #3b1d22;
-            border: 1px solid #ff6b6b;
-            padding: 12px;
-            border-radius: 6px;
-            text-align: center;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        a {
-            color: #35E6A8;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .login-link {
-            text-align: center;
-            margin-top: 20px;
-            color: #e5e7eb;
-            font-size: 14px;
-        }
-
-        @media (max-width: 600px) {
-            .signup-container {
-                width: 95%;
-                margin: 20px auto;
-            }
-
-            form {
-                padding: 20px;
-            }
-
-            h1 {
-                font-size: 24px;
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-                gap: 16px;
-            }
-        }
-    </style>
 </head>
 
 <body>
@@ -256,7 +27,7 @@ select:focus {
                        name="firstName"
                        id="firstName"
                        placeholder="Enter your first name"
-                       value="<?= esc($arr['firstName'] ?? '') ?>">
+                       value="<?= esc($userAccountDetails['firstName'] ?? '') ?>">
 
                 <span class="error" id="fNameError">
                      <?= esc($errors['firstName'] ?? '') ?>
@@ -269,7 +40,7 @@ select:focus {
                        name="lastName"
                        id="lastName"
                        placeholder="Enter your last name"
-                       value="<?= esc($arr['lastName'] ?? '') ?>" >
+                       value="<?= esc($userAccountDetails['lastName'] ?? '') ?>" >
 
                 <span class="error" id="lNameError">
                     <?= esc($errors['lastName'] ?? '') ?>
@@ -288,7 +59,7 @@ select:focus {
                        name="phone_number"
                        id="phone_number"
                        placeholder="Enter your phone number"
-                       value="<?= esc($arr['phone_number'] ?? '') ?>" >
+                       value="<?= esc($userAccountDetails['phone_number'] ?? '') ?>" >
 
                 <span class="error" id="phoneNumberError">
                         <?= esc($errors['phone_number'] ?? '') ?>
@@ -302,12 +73,12 @@ select:focus {
                 <div class="role-options">
 
                     <label>
-                        <input type="radio" name="user_type" value="1" <?= ($arr['user_type'] ?? '') == '1' ? 'checked' : '' ?>>
+                        <input type="radio" name="user_type" value="1" <?= ($userAccountDetails['user_type'] ?? '') == '1' ? 'checked' : '' ?>>
                         Client
                     </label>
 
                     <label>
-                        <input type="radio" name="user_type" value="2" <?= ($arr['user_type'] ?? '') == '2' ? 'checked' : '' ?>>
+                        <input type="radio" name="user_type" value="2" <?= ($userAccountDetails['user_type'] ?? '') == '2' ? 'checked' : '' ?>>
                         Admin
                     </label>
 
@@ -328,7 +99,7 @@ select:focus {
                 <input type="date"
                        name="dob"
                        id="dob" 
-                       value="<?= esc($arr['dob'] ?? '') ?>"
+                       value="<?= esc($userAccountDetails['dob'] ?? '') ?>"
                        max=<?= date('Y-m-d')?> >
                        
 
@@ -344,7 +115,7 @@ select:focus {
                        name="houseNumber"
                        id="houseNumber"
                        placeholder="Enter your house number"
-                       value="<?= esc($arr['houseNumber'] ?? '') ?>">
+                       value="<?= esc($userAccountDetails['houseNumber'] ?? '') ?>">
 
                 <span class="error" id="houseError">
                         <?= esc($errors['houseNumber'] ?? '') ?>
@@ -364,7 +135,7 @@ select:focus {
                        name="landmark"
                        id="landmark"
                        placeholder="Enter your landmark"
-                        value="<?= esc($arr['landmark'] ?? '') ?>">
+                        value="<?= esc($userAccountDetails['landmark'] ?? '') ?>">
 
                 <span class="error" id="landmarkError">
                         <?= esc($errors['landmark'] ?? '') ?>
@@ -378,7 +149,7 @@ select:focus {
                        name="city"
                        id="city"
                        placeholder="Enter your city"
-                       value="<?= esc($arr['city'] ?? '') ?>">
+                       value="<?= esc($userAccountDetails['city'] ?? '') ?>">
 
                 <span class="error" id="cityError">
                          <?= esc($errors['city'] ?? '') ?>
@@ -405,7 +176,7 @@ select:focus {
 
                          <?php foreach ($stateName as $d): ?>
                          <option value="<?= esc($d['state_name']) ?>"
-                        <?= ($arr['state'] ?? '') === $d['state_name'] ? 'selected' : '' ?>>
+                        <?= ($userAccountDetails['state'] ?? '') === $d['state_name'] ? 'selected' : '' ?>>
 
                         <?= esc($d['state_name']) ?>
                  </option>
@@ -423,7 +194,7 @@ select:focus {
                        name="pincode"
                        id="pincode"
                        placeholder="Enter your pincode"
-                         value="<?= esc($arr['pincode'] ?? '') ?>">
+                         value="<?= esc($userAccountDetails['pincode'] ?? '') ?>">
 
                 <span class="error" id="pincodeError">
                           <?= esc($errors['pincode'] ?? '') ?>
@@ -442,7 +213,7 @@ select:focus {
                        name="email"
                        id="email"
                        placeholder="Enter your email"
-                         value="<?= esc($arr['email'] ?? '') ?>">
+                         value="<?= esc($userAccountDetails['email'] ?? '') ?>">
 
                 <span class="error" id="emailError">
                     <?= esc($errors['email'] ?? '') ?>

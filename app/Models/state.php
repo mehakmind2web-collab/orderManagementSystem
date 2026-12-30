@@ -2,7 +2,7 @@
 namespace App\Models;
 use CodeIgniter\Model;
 
-class stateModel extends Model{
+class state extends Model{
     protected $table = 'state';
     protected $allowedFields=['state_name'];
 

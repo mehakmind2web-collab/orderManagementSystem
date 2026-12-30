@@ -1,11 +1,11 @@
 <?php 
 namespace App\Controllers;
 use App\Controllers\BaseController;
-use App\Models\stateModel;
-use App\Models\accountDetailModel;
+use App\Models\state;
+use App\Models\accountDetail;
 
 class signUpController extends BaseController{
-    public function signUpControllerFunction(){
+    public function registerUser(){
 
              $firstName=htmlspecialchars($this->request->getPost('firstName'));
              $lastName=htmlspecialchars($this->request->getPost('lastName'));
@@ -45,7 +45,8 @@ class signUpController extends BaseController{
     
 
          
-            $arr=[
+
+            $userAccountDetails=[
             'firstName'=>$firstName,
             'lastName'=>$lastName,
             'phone_number'=>$phone_number,
@@ -60,43 +61,30 @@ class signUpController extends BaseController{
             'user_type'=>$user_type,
             'confirm_password'=>$confirm_password,
 
-
-
             ];
 
-         $obj=new accountDetailModel();
-        // $data=$obj->stateName();
+         $accountDetailModel=new accountDetail();
+
 
             if (!$this->validate($rules)) {
 
             return redirect()->to('signUp')
             ->with('errors', $this->validator->getErrors())
-            ->with('arr', $arr);
+            ->with('userAccountDetails', $userAccountDetails);
                    
                 }
 
 
             $user_password = password_hash($user_password, PASSWORD_DEFAULT);
-            $user_password = hash('sha256', $user_password);
+            $hashed_password = hash('sha256', $user_password);
 
-            $userData=[
-            'firstName'=>$firstName,
-            'lastName'=>$lastName,
-            'phone_number'=>$phone_number,
-            'dob'=>$dob,
-            'houseNumber'=>$houseNumber,
-            'landmark'=>$landmark,
-            'city'=>$city,
-            'state'=>$state,
-            'pincode'=>$pincode,
-            'email'=>$email,
-            'user_password'=>$user_password,
-            'user_type'=>$user_type,
-            ];
+            $userAccountDetails['user_password']=$hashed_password;
+
+         
            
             
-        $obj->signUpModelFunction($userData);
-        $data= $obj->getDetails();
+        $accountDetailModel->insertUserDetails($userAccountDetails);
+
 
     
                 return redirect()->to('logIn');
@@ -106,19 +94,19 @@ class signUpController extends BaseController{
     public function register(){
 
 
-        // $obj=new accountDetailModel();
-        // $data=$obj->stateName();
-        $obj=new stateModel();
-        $stateName=$obj->stateName();
+      
+        $stateModel=new state();
+        $stateName=$stateModel->stateName();
 
         
         return view('signUp', [
             'stateName' => $stateName,
             'errors' => session()->getFlashdata('errors') ?? [],
-            'arr' => session()->getFlashdata('arr') ?? []
+            'userAccountDetails' => session()->getFlashdata('userAccountDetails') ?? []
         ]);
 
 
         }
 
 }
+

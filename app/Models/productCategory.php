@@ -3,7 +3,7 @@ namespace App\Models;
 use CodeIgniter\Model;
 
 
-class productCategoryModel extends Model{
+class productCategory extends Model{
            protected $table = 'product_category';
            protected $allowedFields=['categoryName','is_deleted','updated_at','created_at'];
 
