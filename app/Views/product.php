@@ -15,17 +15,8 @@
 <div class="dashboard-container">
 
     <!-- Sidebar -->
-    <div class="sidebar">
+      <?= $this->include('sidebar') ?>
 
-        <h2>Mini Order</h2>
-
-        <a href="<?= base_url('dashboard') ?>">Dashboard</a>
-        <a href="<?= base_url('products') ?>" class="active">Products</a>
-        <a href="<?= base_url('orders') ?>">Orders</a>
-        <a href="<?= base_url('settings') ?>">Settings</a>
-        <a href="<?= base_url('logout') ?>" class="logout">Logout</a>
-
-    </div>
 
     <!-- Main Content -->
     <div class="main-content">
@@ -109,9 +100,9 @@
 
             <tbody id="productTableBody">
 
-    <?php if (!empty($allProducts)): ?>
+    <?php if (!empty($getAllProductsData)): ?>
 
-        <?php foreach ($allProducts as $product): ?>
+        <?php foreach ($getAllProductsData as $product): ?>
 
             <tr>
                 <td>

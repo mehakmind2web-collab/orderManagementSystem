@@ -1,13 +1,13 @@
 <?php 
 namespace App\Controllers;
 
-use App\Models\accountDetailModel;
+use App\Models\accountDetail;
 
 class logInController extends BaseController{
-    public function LogInControllerFunction(){
+    public function loginDashboard(){
         return view('login');
     }
-    public function LogInControllerFunctionSave(){
+    public function loginVerification(){
 
             $email=htmlspecialchars($this->request->getPost('email'));
 
@@ -29,12 +29,12 @@ class logInController extends BaseController{
 
             $user_password = hash('sha256', $user_password);
 
-            $obj= new accountDetailModel();
-            $data=$obj->validateEmail($email);
+            $accountDetailModel= new accountDetail();
+            $userLoginDetails=$accountDetailModel->emailValidation($email);
 
 
     
-        if (empty($data) || $data['user_password'] !== $user_password) {
+        if (empty($userLoginDetails) || $userLoginDetails['user_password'] !== $user_password) {
                 return redirect()->back()
                 ->with('error', 'Invalid credentials');
             }
@@ -44,9 +44,9 @@ class logInController extends BaseController{
         $session = session();
 
         $session->set([
-            'user_type' => $data['user_type'],
-            'id' => $data['id'],
-            'email' => $data['email'],
+            'user_type' => $userLoginDetails['user_type'],
+            'id' => $userLoginDetails['id'],
+            'email' => $userLoginDetails['email'],
         ]);
 
 

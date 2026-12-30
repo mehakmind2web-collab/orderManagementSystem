@@ -7,10 +7,10 @@ $routes->get('/', 'Home::index');
 
 
 $routes->get('signUp','signUpController::register');
-$routes->post('signUp','signUpController::signUpControllerFunction');
+$routes->post('signUp','signUpController::registerUser');
 
-$routes->get('logIn','logInController::LogInControllerFunction');
-$routes->post('logInSave','logInController::LogInControllerFunctionSave');
+$routes->get('logIn','logInController::loginDashboard');
+$routes->post('logInSave','logInController::loginVerification');
 
 $routes->get('dashboard','dashboardController::dashboardShow');
 
@@ -28,7 +28,7 @@ $routes->post('products/addProduct','productController::insertProductDetails');
 
 $routes->get('orders','orderController::orderdashboard');
 $routes->get('orders/addOrder','orderController::addOrderForm');
-$routes->post('orders/placeOrder','orderController::insertOrderDetails');
+$routes->post('orders/placeOrder','orderController::insertPlacedOrderData');
 
 
 

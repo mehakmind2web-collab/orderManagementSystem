@@ -14,25 +14,9 @@
 <div class="dashboard-container">
 
     <!-- Sidebar -->
-    <div class="sidebar">
 
-        <h2>Mini Order</h2>
+        <?= $this->include('sidebar') ?>
 
-        <a href="<?= base_url('dashboard') ?>" class="active">Dashboard</a>
-        <a href="<?= base_url('products') ?>">Products</a>
-        <a href="<?= base_url('orders') ?>">Orders</a>
-
-        <?php if (session()->get('user_type') == 2): ?>
-
-            <a href="<?= base_url('clients') ?>">Clients</a>
-
-        <?php endif; ?>
-
-        <a href="<?= base_url('settings') ?>">Settings</a>
-
-        <a href="<?= base_url('logout') ?>" class="logout">Logout</a>
-
-    </div>
 
 
     <!-- Main Dashboard -->

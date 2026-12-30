@@ -1,30 +1,31 @@
 <?php 
 namespace App\Controllers;
-use App\Models\productCategoryModel;
-use App\Models\productModel;
+use App\Models\productCategory;
+use App\Models\product;
 
 class productController extends BaseController{
         public function productdashboard(){
 
-        $product= new productModel();
-            $id=session()->get('id');
+        $productModel= new product();
+                $userId=session()->get('id');
 
 
-        $allProducts=$product->allProducts($id);
-            return view('product',['allProducts'=>$allProducts]);
+
+
+        $getAllProductsData=$productModel->allProducts($userId);
+            return view('product',['getAllProductsData'=>$getAllProductsData]);
         }
 
         public function addProductForm(){
 
 
 
-            $obj= new productCategoryModel();
-            $ProductcategoryData=$obj->fetchCategories();
+            $productCategoryModel=new productCategory();
+            $ProductcategoryData=$productCategoryModel->fetchCategories();
 
-            // return view('addProductForm',['ProductcategoryData'=>$ProductcategoryData]);
             return view('addProductForm', [
-    'ProductCategoryData' => $ProductcategoryData
-]);
+                'ProductCategoryData' => $ProductcategoryData
+            ]);
         }
         public function insertProductDetails(){
 
@@ -60,8 +61,8 @@ class productController extends BaseController{
             'status'=>$status,
         
         ];
-        $category= new  productCategoryModel();
-        $ProductCategoryData=$category->fetchCategories();
+        $productCategoryModel= new  productCategory();
+        $ProductCategoryData=$productCategoryModel->fetchCategories();
 
 
             if (!$this->validate($rules)) {
@@ -76,11 +77,11 @@ class productController extends BaseController{
 // to prevent overight    
         $imageName = $image->getRandomName();
 
-        $id=session()->get('id');
+        $userId=session()->get('id');
 
 
-        $product= new productModel();
-        $productExists = $product->productExists($productDetails, $id);
+        $productModel= new product();
+        $productExists = $productModel->productExists($productDetails, $userId);
         if($productExists){
             // true ->product exists
             return redirect()->to('products/addProduct')
@@ -96,20 +97,13 @@ class productController extends BaseController{
             
       
 
-        $product->insertProductDetails($productDetails,$id);
+        $productModel->insertProductDetails($productDetails,$userId);
 
 
             return redirect()->to('products');
 
 
-
-
-        
-        
-
-
         }
 }
-
 
 
