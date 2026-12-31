@@ -6,12 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up</title>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/signUp.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 
 </head>
 
-<body>
-
+<body class="signup-page">
 <div class="signup-container">
 
     <h1>SIGN UP FORM</h1>

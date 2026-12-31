@@ -7,10 +7,10 @@
     <title>Login Form</title>
 
 
-    <link rel ="stylesheet" href= <?= base_url('/assets/css/logIn.css') ?>>
+    <link rel ="stylesheet" href= <?= base_url('/assets/css/style.css') ?>>
 </head>
 
-<body>
+<body class="login-page">
 
     <div class="login-container">
 

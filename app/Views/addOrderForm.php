@@ -9,10 +9,9 @@ $placedOrderData = session()->getFlashdata('placedOrderData') ?? [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Place Order</title>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/addOrderForm.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
-<body>
-
+<body class="order-form-page">
 <div class="form-container">
 
     <h2>Place Order</h2>
@@ -113,6 +112,7 @@ $placedOrderData = session()->getFlashdata('placedOrderData') ?? [];
     </form>
 
 </div>
-<script src="<?= base_url('assets/js/addOrderForm.js') ?>"></script>
+<script src="<?= base_url('assets/js/script.js') ?>"></script>
+
 </body>
 </html>

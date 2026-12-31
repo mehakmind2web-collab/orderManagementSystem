@@ -6,50 +6,35 @@ use CodeIgniter\Router\RouteCollection;
 $routes->get('/', 'Home::index');
 
 
-$routes->get('signUp','signUpController::register');
-$routes->post('signUp','signUpController::registerUser');
+$routes->get('signUp','SignUpController::register');
+$routes->post('signUp','SignUpController::registerUser');
 
-$routes->get('logIn','logInController::loginDashboard');
-$routes->post('logInSave','logInController::loginVerification');
+$routes->get('logIn','LogInController::loginDashboard');
+$routes->post('logInSave','LogInController::loginVerification');
 
-$routes->get('dashboard','dashboardController::dashboardShow');
-
-
-
-
-
-$routes->get('products','productController::productdashboard');
-
-$routes->get('products/addProduct','productController::addProductForm');
-
-$routes->post('products/addProduct','productController::insertProductDetails');
-
-
-
-$routes->get('orders','orderController::orderdashboard');
-$routes->get('orders/addOrder','orderController::addOrderForm');
-$routes->post('orders/placeOrder','orderController::insertPlacedOrderData');
+$routes->get('dashboard','DashboardController::dashboardShow');
 
 
 
 
 
+$routes->get('products','ProductController::productdashboard');
+
+$routes->get('products/addProduct','ProductController::addProductForm');
+
+$routes->post('products/addProduct','ProductController::insertProductDetails');
+
+
+
+$routes->get('orders','OrderController::orderdashboard');
+$routes->get('orders/addOrder','OrderController::addOrderForm');
+$routes->post('orders/placeOrder','OrderController::insertPlacedOrderData');
+$routes->post('orders/fetchOrderDetails', 'OrderController::fetchOrderDetails');
 
 
 
 
 
-
-
-
-
-
-// $routes->get('addStores','addStoreController::addStoreControllerFunction');
-// $routes->post('addStores','addStoreController::saveStore');
-
-// $routes->get('addProduct','addProductController::addProductControllerFunction');
-
-// $routes->post('addProduct','addProductController::saveProduct');
 
 
 

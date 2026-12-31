@@ -1,7 +1,7 @@
 <?php
 namespace App\Controllers;
 
-class dashboardController extends BaseController{
+class DashboardController extends BaseController{
 
        public function dashboardShow(){
             return view('dashboard');
@@ -9,3 +9,5 @@ class dashboardController extends BaseController{
        
 
 }
+
+
