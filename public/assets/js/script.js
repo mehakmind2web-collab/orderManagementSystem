@@ -487,4 +487,3 @@ closeButtons.forEach(function(button) {
     });
 });
 
-

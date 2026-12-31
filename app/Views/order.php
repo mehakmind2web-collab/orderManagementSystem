@@ -91,7 +91,17 @@
                         View Details
                 </button>
 </td>
-                 <td></td>
+                 <td>
+    <a href="<?= base_url('orders/edit/' . $order['id']) ?>" class="edit-btn">
+        Edit
+    </a>
+
+    <button type="button"
+            class="delete-btn"
+            data-order-id="<?= esc($order['id'], 'attr') ?>">
+        Delete
+    </button>
+</td>
 
             </tr>
 
