@@ -1,27 +1,27 @@
 <?php 
 namespace App\Controllers;
 use App\Controllers\BaseController;
-use App\Models\state;
-use App\Models\accountDetail;
+use App\Models\State;
+use App\Models\AccountDetail;
 
-class signUpController extends BaseController{
+class SignUpController extends BaseController{
     public function registerUser(){
 
-             $firstName=htmlspecialchars($this->request->getPost('firstName'));
-             $lastName=htmlspecialchars($this->request->getPost('lastName'));
-             $phone_number=htmlspecialchars($this->request->getPost('phone_number'));
-             $user_type=htmlspecialchars($this->request->getPost('user_type'));
+            $firstName=htmlspecialchars($this->request->getPost('firstName'));
+            $lastName=htmlspecialchars($this->request->getPost('lastName'));
+            $phone_number=htmlspecialchars($this->request->getPost('phone_number'));
+            $user_type=htmlspecialchars($this->request->getPost('user_type'));
              
-             $email=htmlspecialchars($this->request->getPost('email'));
+            $email=htmlspecialchars($this->request->getPost('email'));
             //   it can chnage the password that's why not using htmlspecialchars;
-             $user_password=$this->request->getPost('user_password');
-             $dob=htmlspecialchars($this->request->getPost('dob'));
-             $houseNumber=htmlspecialchars($this->request->getPost('houseNumber'));
-             $landmark=htmlspecialchars($this->request->getPost('landmark'));
-             $city=htmlspecialchars($this->request->getPost('city'));
-             $state=htmlspecialchars($this->request->getPost('state'));
-             $pincode=htmlspecialchars($this->request->getPost('pincode'));
-             $confirm_password=htmlspecialchars($this->request->getPost('confirm_password'));
+            $user_password=$this->request->getPost('user_password');
+            $dob=htmlspecialchars($this->request->getPost('dob'));
+            $houseNumber=htmlspecialchars($this->request->getPost('houseNumber'));
+            $landmark=htmlspecialchars($this->request->getPost('landmark'));
+            $city=htmlspecialchars($this->request->getPost('city'));
+            $state=htmlspecialchars($this->request->getPost('state'));
+            $pincode=htmlspecialchars($this->request->getPost('pincode'));
+            $confirm_password=htmlspecialchars($this->request->getPost('confirm_password'));
 
 
             
@@ -41,11 +41,6 @@ class signUpController extends BaseController{
                     'confirm_password' => 'required|matches[user_password]',
             ];
 
-
-    
-
-         
-
             $userAccountDetails=[
             'firstName'=>$firstName,
             'lastName'=>$lastName,
@@ -63,7 +58,7 @@ class signUpController extends BaseController{
 
             ];
 
-         $accountDetailModel=new accountDetail();
+            $accountDetailModel=new AccountDetail();
 
 
             if (!$this->validate($rules)) {
@@ -72,7 +67,7 @@ class signUpController extends BaseController{
             ->with('errors', $this->validator->getErrors())
             ->with('userAccountDetails', $userAccountDetails);
                    
-                }
+            }
 
 
             $user_password = password_hash($user_password, PASSWORD_DEFAULT);
@@ -83,22 +78,19 @@ class signUpController extends BaseController{
          
            
             
-        $accountDetailModel->insertUserDetails($userAccountDetails);
+            $accountDetailModel->insertUserDetails($userAccountDetails);
 
 
     
-                return redirect()->to('logIn');
+            return redirect()->to('logIn');
 
 
     }
     public function register(){
 
-
-      
-        $stateModel=new state();
+        $stateModel=new State();
         $stateName=$stateModel->stateName();
 
-        
         return view('signUp', [
             'stateName' => $stateName,
             'errors' => session()->getFlashdata('errors') ?? [],
@@ -106,7 +98,9 @@ class signUpController extends BaseController{
         ]);
 
 
-        }
+    }
 
 }
+
+
 

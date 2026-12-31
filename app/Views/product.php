@@ -7,10 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Client Products</title>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/product.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
 
-<body>
+<body class="dashboard-page">
 
 <div class="dashboard-container">
 

@@ -10,10 +10,9 @@ $productDetails = session()->getFlashdata('productDetails') ?? [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Product</title>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/addProduct.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
-<body>
-
+<body class="product-form-page">
 <div class="form-container">
 
     <h2>Add Product</h2>

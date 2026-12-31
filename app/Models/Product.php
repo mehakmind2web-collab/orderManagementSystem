@@ -2,18 +2,16 @@
 namespace App\Models;
 use CodeIgniter\Model;
 
-class product extends Model{
+class Product extends Model{
             protected $table = 'products';
             protected $allowedFields=['productName','sku', 'category_id','image','price', 'account_id','stock' ,'status','deleted_at','is_deleted','updated_at','created_at'];
 
 
 
     
-        // $tableName='product';
         public function insertProductDetails($productDetails,$userId){
 
 
-        // print($id);exit;
                 $insertProductDetails=$this->insert([
                         'productName'=>$productDetails['productName'],
                         'sku'=>$productDetails['sku'],
@@ -54,23 +52,19 @@ class product extends Model{
                 return false;
 
         }
-        // here passing account_is
         public function productsNameAndPrice($userId){
 
                 $productsNameAndPrice=$this
-                        // ->select('id,productName')
                         ->select('id,productName,price')
                         ->where('account_id',$userId)
                         ->where('is_deleted',0)
                         ->get()
                         ->getResultArray();
                         
-                        return $productsNameAndPrice;
+                return $productsNameAndPrice;
         }
-        // here passing product id 
         public function getProductPrice($p_id,$id){
                 $getProductPrice=$this
-                        // ->select('id,productName')
                         ->select('price')
                         ->where('account_id',$id)
                         ->where('id',$p_id)
@@ -80,8 +74,10 @@ class product extends Model{
                         ->get()
                         ->getRowArray();
                         
-                        return $getProductPrice;
+                return $getProductPrice;
 
 
         }
 }
+
+

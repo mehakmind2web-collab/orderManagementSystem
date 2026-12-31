@@ -1,21 +1,26 @@
 <?php
 namespace App\Controllers;
-use App\Models\product;
-use App\Models\order;
+use App\Models\Product;
+use App\Models\Order;
+use App\Models\OrderDetail;
 
-
-
-
-class orderController extends BaseController{
+class OrderController extends BaseController{
 
     public function orderdashboard(){
-        return view('order');
+        $userId=session()->get('id');
+
+        $orderModel= new Order();
+        $getOrderListing = $orderModel->getOrders(['userId' => $userId]);        
+
+
+        return view('order',['getOrderListing'=>$getOrderListing]);
+
     }
     public function addOrderForm(){
 
 
         $userId=session()->get('id');
-        $productModel=new product();
+        $productModel=new Product();
         $productsNameAndPrice= $productModel->productsNameAndPrice($userId);
         return view('addOrderForm',['productsNameAndPrice'=>$productsNameAndPrice]);
 
@@ -50,29 +55,26 @@ class orderController extends BaseController{
             'quantityOfProduct'=> $quantityOfProduct,
 
         ];  
-         if (!$this->validate($rules)) {
+        if (!$this->validate($rules)) {
                     return redirect()->back()
                     ->withInput()
                     ->with('errors', $this->validator->getErrors())
                     ->with('placedOrderData',$placedOrderData);
 
-                }
-                //  print_r($errors);
+        }
         
         $userId=session()->get('id');
-        $productModel= new product();
-        //   print_r($placedOrderData);
-        // exit;
+        $productModel= new Product();
+     
 
         foreach($productId as $pId){
-            // $p_id
             
-            $priceOfProduct = $productModel->getProductPrice($pId, $userId);
+               $priceOfProduct = $productModel->getProductPrice($pId, $userId);
                if ($priceOfProduct === null) {
                 return redirect()->back()
                             ->withInput()
                             ->with('errors', ['productId' => 'Invalid product.']);                }
-            $price[] = $priceOfProduct['price'];
+                $price[] = $priceOfProduct['price'];
 
         }
      
@@ -92,12 +94,10 @@ class orderController extends BaseController{
 
 
 
-        $orderModel= new order();
+        $orderModel= new Order();
 
         $orderId = $orderModel->saveOrderData($placedOrderData);
         
-        echo $orderId;
-
         if ($orderId === false) {
                 return redirect()->back()
                 ->withInput()
@@ -115,25 +115,77 @@ class orderController extends BaseController{
             return redirect()->back()
                 ->withInput()
                 ->with('error', 'Unable to update order number.');
-            }
+        }
+
+        $orderDetails = [
+            'orderId' => $orderId,
+            'productId' => $productId,
+            'quantityOfProduct' => $quantityOfProduct,
+            'price' => $price
+        ];
+        $orderDetailModel = new OrderDetail();
+
+        $result = $orderDetailModel->insertOrderDetails($orderDetails);
+
+        if ($result === false) {
+            return redirect()->back()
+            ->withInput()
+            ->with('error', 'Unable to save order details.');
+        }
 
 
 
 
+        return redirect()->to('orders')
+            ->with('success', 'Order placed successfully.');
 
-
-
-
-
-
-
-
-
-
-
-        
 
 
     }
+
+    public function fetchOrderDetails(){
+
+        $orderId = $this->request->getPost('orderId');
+
+        $rules = [
+            'orderId' => [
+                'rules' => 'required|integer|greater_than[0]',
+                'errors' => [
+                'required' => 'Order ID is required.',
+                'integer' => 'Invalid order ID.',
+                'greater_than' => 'Invalid order ID.'
+                ]
+            ]
+        ];
+
+        $accountId = session()->get('id');
+        if (!$accountId) {
+                return $this->response->setJSON([
+                'status' => false,
+                'message' => 'Session expired. Please log in again.'
+                ]);
+        }
+
+        
+
+        if (!$this->validate($rules)) {
+            return $this->response->setJSON([
+            'status' => false,
+            'message' => $this->validator->getError('orderId')
+        ]);
+        }
+  
+
+    $orderDetailsModel = new OrderDetail();
+    $arr=[];
+    $arr['orderId']=$orderId;
+    $arr['accountId']=$accountId;
+
+
+
+    $retrieveOrderDetails = $orderDetailsModel->getOrderDetails($arr);
+
+    return $this->response->setJSON($retrieveOrderDetails);
+}
 }
 

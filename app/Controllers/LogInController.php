@@ -1,9 +1,9 @@
 <?php 
 namespace App\Controllers;
 
-use App\Models\accountDetail;
+use App\Models\AccountDetail;
 
-class logInController extends BaseController{
+class LogInController extends BaseController{
     public function loginDashboard(){
         return view('login');
     }
@@ -25,11 +25,9 @@ class logInController extends BaseController{
                 }
          
 
-
-
             $user_password = hash('sha256', $user_password);
 
-            $accountDetailModel= new accountDetail();
+            $accountDetailModel= new AccountDetail();
             $userLoginDetails=$accountDetailModel->emailValidation($email);
 
 
@@ -49,12 +47,6 @@ class logInController extends BaseController{
             'email' => $userLoginDetails['email'],
         ]);
 
-
-      
-
-
-
-
         return view('dashboard');
 
 
@@ -62,3 +54,4 @@ class logInController extends BaseController{
             
     }
 }
+

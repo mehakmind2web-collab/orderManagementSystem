@@ -1,4 +1,3 @@
-// console.log("conected man");
 const namePattern = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
 const indianPhoneRegex = /^[6-9]\d{9}$/;
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -293,6 +292,7 @@ function validateConfirmpassword(event){
 
 
 let signUp=document.getElementById('signUp');
+if (signUp) {
 
 signUp.addEventListener("submit",validateFirstName);
 signUp.addEventListener("submit",validatelastName);
@@ -300,10 +300,7 @@ signUp.addEventListener("submit",validatePhoneNumber);
 signUp.addEventListener("submit",validateEmail);
 signUp.addEventListener("submit",validatePassword);
 signUp.addEventListener("submit",validateUserType);
-
 signUp.addEventListener("submit",validateDob);
-
-
 signUp.addEventListener("submit",validateHouseNumber);
 signUp.addEventListener("submit",validatelandmark);
 signUp.addEventListener("submit",validatecity);
@@ -311,10 +308,183 @@ signUp.addEventListener("submit",validatepincode);
 signUp.addEventListener("submit",validatepassword);
 // signUp.addEventListener("keyUp",validateConfirmpassword);
 signUp.addEventListener("submit", validateConfirmpassword);
-document.getElementById('confirm_password')
-    .addEventListener('keyup', validateConfirmpassword);
+document.getElementById('confirm_password').addEventListener('keyup', validateConfirmpassword);
+
+}
+
+function calculatePrice(event){
+
+
+    let row = event.target.closest('.product-row');
+    let product = row.querySelector('.product');
+    let allProducts = productContainer.querySelectorAll('.product');
+
+    for (let i = 0; i < allProducts.length; i++) {
+
+        if (allProducts[i] != product && allProducts[i].value == product.value) {
+
+            alert('Product already added. Increase its quantity.');
+
+                product.value = '';            
+                return;
+        }
+    }
+    let quantity = row.querySelector('.quantity');
+    let price = row.querySelector('.price');
+    let subtotal = row.querySelector('.subtotal');
+    let selectedOption = product.options[product.selectedIndex];
+    let unitPrice = selectedOption.dataset.price|| 0;
+
+    
+    price.value =unitPrice
+
+    subtotal.value =price.value *quantity.value;
+    calculateTotal();
+
+
+}
+function addMoreProducts(event){
+
+    
+    let row = productContainer.querySelector('.product-row');
+    let newRow = row.cloneNode(true);
+
+    newRow.querySelector('.quantity').value = 1;
+    newRow.querySelector('.product').selectedIndex = 0;
+    newRow.querySelector('.price').value = '';
+    newRow.querySelector('.subtotal').value = '';
+    productContainer.appendChild(newRow);
+    calculateTotal();
+
+}
+
+function removeProduct(event) {
+
+    if (event.target.classList.contains('remove-product')) {
+
+        let rowCount = productContainer.querySelectorAll('.product-row').length;
+
+        if (rowCount > 1) {
+            let row = event.target.closest('.product-row');
+            productContainer.removeChild(row);
+            calculateTotal();
+        }
+
+    }
+
+}
+function calculateTotal() {
+
+    let total = 0;
+    let subtotals = productContainer.querySelectorAll('.subtotal');
 
 
 
+    for (let i = 0; i < subtotals.length; i++) {
+
+    total = total + Number(subtotals[i].value);
+
+
+    }
+    totalAmount.value=total;
+
+}
+
+
+let productContainer = document.getElementById('product-container');
+let addProduct = document.getElementById('addProduct');
+let totalAmount=document.getElementById('totalAmount');
+
+
+if (productContainer && addProduct && totalAmount) {
+
+    productContainer.addEventListener('input', calculatePrice);
+
+    addProduct.addEventListener('click', addMoreProducts);
+
+    productContainer.addEventListener('click', removeProduct);
+
+}
+
+
+
+
+let modal = document.getElementById('orderDetailsModal');
+let viewButtons = document.querySelectorAll('.view-details-btn');
+let closeButtons = document.querySelectorAll('.close-modal');
+
+
+
+viewButtons.forEach(function(button) {
+
+    button.addEventListener('click', function() {
+
+        let orderId = button.dataset.orderId;
+
+        let url = document.querySelector('meta[name="order-details-url"]').content;
+            // Sends a request to the specified URL.
+        fetch(url, {
+            method: 'POST',
+            body: new URLSearchParams({ orderId: orderId })
+        })
+        .then(response => response.json())
+        .then(data => {
+           
+            if (data.status == false) {
+                alert(data.message);
+                return;
+            }
+
+            if (data.data.length == 0) {
+                alert('Order details not found');
+                return;
+            }
+            let orderNumber = document.getElementById('modalOrderNumber');
+            orderNumber.textContent = data.data[0].order_number;
+            let totalAmount = document.getElementById('modalTotalAmount');
+            totalAmount.textContent = data.data[0].amount;
+            let productList = document.getElementById('modalProductList');
+            productList.innerHTML = '';
+            data.data.forEach(function(product) {
+
+                let row = document.createElement('tr');
+
+                let sku = document.createElement('td');
+                sku.textContent = product.sku;
+
+                let name = document.createElement('td');
+                name.textContent = product.productName;
+
+                let quantity = document.createElement('td');
+                quantity.textContent = product.quantity;
+
+                let price = document.createElement('td');
+                price.textContent = product.price;
+
+                let subtotal = document.createElement('td');
+                subtotal.textContent = product.subtotal;
+
+                row.appendChild(sku);
+                row.appendChild(name);
+                row.appendChild(quantity);
+                row.appendChild(price);
+                row.appendChild(subtotal);
+
+                productList.appendChild(row);
+
+            });
+            modal.style.display = 'flex';
+
+        });
+
+    });
+
+});
+
+closeButtons.forEach(function(button) {
+    button.addEventListener('click', function() {
+        modal.style.display = 'none';
+    });
+});
 
 

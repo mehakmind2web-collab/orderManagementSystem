@@ -1,26 +1,20 @@
 <?php 
 namespace App\Controllers;
-use App\Models\productCategory;
-use App\Models\product;
+use App\Models\ProductCategory;
+use App\Models\Product;
 
-class productController extends BaseController{
+class ProductController extends BaseController{
         public function productdashboard(){
 
-        $productModel= new product();
-                $userId=session()->get('id');
-
-
-
+        $productModel= new Product();
+        $userId=session()->get('id');
 
         $getAllProductsData=$productModel->allProducts($userId);
             return view('product',['getAllProductsData'=>$getAllProductsData]);
         }
 
         public function addProductForm(){
-
-
-
-            $productCategoryModel=new productCategory();
+            $productCategoryModel=new ProductCategory();
             $ProductcategoryData=$productCategoryModel->fetchCategories();
 
             return view('addProductForm', [
@@ -43,9 +37,7 @@ class productController extends BaseController{
             'category_id' => 'required',
             'price' => 'required|decimal|greater_than[0]',
             'stock' => 'required|integer|greater_than_equal_to[0]',
-            // 'image' => 'required',
             'image' => 'uploaded[image]|is_image[image]|max_size[image,2048]',
-            
             'status' => 'required',
 
         ];   
@@ -57,11 +49,10 @@ class productController extends BaseController{
             'category_id'=>$category_id,
             'price'=>$price,
             'stock'=>$stock,
-            // 'image'=>$image,
             'status'=>$status,
         
         ];
-        $productCategoryModel= new  productCategory();
+        $productCategoryModel= new  ProductCategory();
         $ProductCategoryData=$productCategoryModel->fetchCategories();
 
 
@@ -73,17 +64,15 @@ class productController extends BaseController{
             ->with('ProductCategoryData',$ProductCategoryData);
                    
             }
-//what if two clients upload images with the same name, unique filenames prevent conflicts. 
-// to prevent overight    
+  
         $imageName = $image->getRandomName();
 
         $userId=session()->get('id');
 
 
-        $productModel= new product();
+        $productModel= new Product();
         $productExists = $productModel->productExists($productDetails, $userId);
         if($productExists){
-            // true ->product exists
             return redirect()->to('products/addProduct')
                 ->with('errors', [
                 'productName' => 'This product name already exists.'
@@ -91,7 +80,6 @@ class productController extends BaseController{
                 ->with('productDetails', $productDetails);
 
         }
-        // storing the file in the local directory 
         $image->move(ROOTPATH . 'public/uploads/products', $imageName);
         $productDetails['image'] = $imageName;
             
@@ -105,5 +93,4 @@ class productController extends BaseController{
 
         }
 }
-
 

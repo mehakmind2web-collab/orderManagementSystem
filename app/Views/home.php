@@ -6,10 +6,10 @@
 
     <title>OrderHub | Home</title>
 
-    <link rel="stylesheet" href="<?= base_url('assets/css/home.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
 
-<body>
+<body class="home-page">
 
     <header class="navbar">
 

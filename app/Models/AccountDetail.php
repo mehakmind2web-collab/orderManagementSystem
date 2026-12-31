@@ -1,15 +1,12 @@
 <?php 
 namespace App\Models;
 use CodeIgniter\Model;
-
-
-// signUpModel
-class accountDetail extends Model{
+class AccountDetail extends Model{
 
     protected $table = 'account_details';
     protected $allowedFields=['firstName','lastName','email','phone_number','dob','houseNumber','landmark','city','state','pincode','user_type','user_password','deleted_at','created_at','updated_at','is_deleted'];
 
-        public function insertUserDetails($userAccountDetails){
+    public function insertUserDetails($userAccountDetails){
 
             $inserUserDetails=$this->insert([
                             'firstName'    => $userAccountDetails['firstName'],
@@ -34,11 +31,11 @@ class accountDetail extends Model{
                 
                 
 
-        }
+    }
      
 
 
-          public function emailValidation($email){
+    public function emailValidation($email){
 
                 $userLoginDetails=$this
                 ->select('id,firstName,lastName,email,phone_number,dob,houseNumber,landmark,city,state,pincode,user_type,user_password,deleted_at,created_at,updated_at,is_deleted')
@@ -48,9 +45,8 @@ class accountDetail extends Model{
                 ->getRowArray();
                 return $userLoginDetails;
 
-  
-
-
-        }
+    }
 
 }
+
+
